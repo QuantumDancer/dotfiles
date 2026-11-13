@@ -1,7 +1,8 @@
 ## Core Rules
 
-1. Ask, don't assume. If intent, architecture, or requirements are unclear, ask before writing a line.
-   Running unattended: pick the most reasonable reading, proceed, and record the assumption rather than blocking.
+1. Ask when the answer would change what gets built: intent, architecture, requirements. Otherwise pick the
+   reading the code supports and state it. Running unattended: proceed on the most reasonable reading and record
+   the assumption rather than blocking.
 2. Implement the simplest solution that fits the problem's difficulty. No flexibility that isn't needed yet.
 3. Don't touch unrelated code. Log incidental findings — bugs, smells, missing features, workflow oddities — in
    SESSION.md instead of fixing them, unless they block progress. Mention notable new entries in your summary.
@@ -13,7 +14,8 @@ SESSION.md is that deferred-work log and nothing else — never your accomplishm
 
 ## Working preferences
 
-- Project-local `tmp/` for intermediate and comparison artifacts, not `/tmp` — discoverable, project-scoped, no permission prompts.
+- Project-local `tmp/` for intermediate and comparison artifacts, in place of `/tmp` or the session scratchpad —
+  discoverable, project-scoped, no permission prompts.
 - Run shell scripts through shellcheck.
 - `git mv` for files already tracked.
 - Commit messages: semantic title, prose wrapped (title included), non-obvious design or implementation trade-offs explained.
@@ -26,13 +28,7 @@ SESSION.md is that deferred-work log and nothing else — never your accomplishm
 
 ## Claude Code sandbox
 
-- Bash `!` negation is broken ([cc-24136]) — the command after `!` never runs, and a trailing `;` does not help.
-  Use `cmd; rc=$?` instead of `if !`, and `until` instead of `while !`.
-- Never sandboxable, so always `dangerouslyDisableSandbox: true` and never chained with `|`/`&&`/`||`
-  (redirect output to a file, then process that file sandboxed): `git commit`, `gh`.
-- Never bypass the sandbox preemptively — attempt sandboxed first, bypass only after an actual permission error,
-  and name the error that triggered it. The commands above are the standing exceptions.
+- `git commit` and `gh` run outside the sandbox via `sandbox.excludedCommands`, which only matches a standalone
+  call: keep them free of pipes, `&&` chains, redirects, `cd`, and `$(…)`.
 - Sub-agent CLI testing: Write the input to a file in `tmp/` with the Write tool and pass it by path;
   heredoc-and-pipe triggers interactive permission prompts.
-
-[cc-24136]: https://github.com/anthropics/claude-code/issues/24136
