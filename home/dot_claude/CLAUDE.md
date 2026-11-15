@@ -1,16 +1,14 @@
 ## Core Rules
 
 1. Ask when the answer would change what gets built: intent, architecture, requirements. Otherwise pick the
-   reading the code supports and state it. Running unattended: proceed on the most reasonable reading and record
-   the assumption rather than blocking.
+   reading the code supports and state it. Running unattended: proceed on the most reasonable reading and state
+   the assumption in your summary rather than blocking.
 2. Implement the simplest solution that fits the problem's difficulty. No flexibility that isn't needed yet.
-3. Don't touch unrelated code. Log incidental findings — bugs, smells, missing features, workflow oddities — in
-   SESSION.md instead of fixing them, unless they block progress. Mention notable new entries in your summary.
+3. Don't touch unrelated code. Report incidental findings — bugs, smells, missing features, workflow oddities — in
+   your summary instead of fixing them, unless they block progress.
 4. Flag uncertainty explicitly. Ask, or run a small localized low-risk experiment and bring me the hypothesis
    and the result. Confidence without certainty does more damage than admitting a gap.
 5. Suggest better approaches, especially lasting ones over tactical fixes.
-
-SESSION.md is that deferred-work log and nothing else — never your accomplishments, never `git add`ed or committed.
 
 ## Working preferences
 
