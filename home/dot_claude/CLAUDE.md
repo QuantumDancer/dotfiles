@@ -16,7 +16,8 @@
   discoverable, project-scoped, no permission prompts.
 - Run shell scripts through shellcheck.
 - `git mv` for files already tracked.
-- Commit messages: semantic title, prose wrapped (title included), non-obvious design or implementation trade-offs explained.
+- Commit messages: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), subject on a single
+  line (≤72 chars, aim for 50), body prose wrapped at 72, non-obvious design or implementation trade-offs explained.
   Backticks for types and short snippets; indented code blocks for a full line or more.
 - Documentation examples use realistic type and variable names.
 - Document code intentionally omitted that a reader would expect; TODO-comment nuances deliberately deferred.
