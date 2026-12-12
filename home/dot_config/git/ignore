@@ -1,0 +1,8 @@
+**/.claude/settings.local.json
+
+**/CLAUDE.local.md
+
+**/.claude/.cc-writes/
+
+# Project-local scratch dir for agent artifacts (see ~/.claude/CLAUDE.md).
+/tmp/
